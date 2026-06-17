@@ -1,0 +1,2447 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pojok Network | Provider Internet Cepat & Stabil</title>
+
+    <!-- ========================================== -->
+    <!-- 1. EXTERNAL LIBRARIES                      -->
+    <!-- ========================================== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              display: ['"Space Grotesk"', "sans-serif"],
+            },
+            colors: {
+              brand: {
+                900: "#0B1121", // Dark blue background
+                800: "#151E32", // Slightly lighter dark
+                primary: "#3B82F6", // Blue
+                accent: "#F5A623", // Gold/Yellow
+                light: "#F8FAFC",
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "float-delayed": "float 6s ease-in-out 3s infinite",
+              "fade-in": "fadeIn 0.4s ease-out forwards",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+              fadeIn: {
+                "0%": { opacity: "0", transform: "translateY(10px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- ========================================== -->
+    <!-- 2. FILE CSS (Bisa dipindah ke style.css)   -->
+    <!-- ========================================== -->
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #0b1121; /* Dark theme default */
+        color: #f8fafc;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b1121;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #2563eb;
+      }
+
+      .text-gradient {
+        background: linear-gradient(135deg, #f5a623 0%, #ffd700 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .text-gradient-blue {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .glass-nav {
+        background: rgba(11, 17, 33, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-card {
+        background: rgba(21, 30, 50, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .hover-lift {
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.2);
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      /* Glowing border effect for premium card */
+      .glow-border {
+        position: relative;
+      }
+      .glow-border::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #3b82f6, #f5a623, #3b82f6);
+        z-index: -1;
+        border-radius: 1.6rem;
+        animation: borderGlow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes borderGlow {
+        0% {
+          opacity: 0.5;
+          filter: blur(5px);
+        }
+        100% {
+          opacity: 1;
+          filter: blur(10px);
+        }
+      }
+
+      /* Hero Background */
+      .hero-bg {
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(59, 130, 246, 0.15) 0%,
+            transparent 50%
+          ),
+          linear-gradient(to bottom, rgba(11, 17, 33, 0.8), #0b1121),
+          url("http://googleusercontent.com/image_collection/image_retrieval/15212223508893228335_0");
+        background-size: cover, cover, cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      /* Scroll Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .delay-100 {
+        transition-delay: 100ms;
+      }
+      .delay-200 {
+        transition-delay: 200ms;
+      }
+      .delay-300 {
+        transition-delay: 300ms;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-brand-primary selection:text-white">
+    <!-- ========================================== -->
+    <!-- WRAPPER UNTUK LANDING PAGE (Halaman Depan) -->
+    <!-- ========================================== -->
+    <div id="landingView" class="block">
+      <!-- ========================================== -->
+      <!-- 3. FILE HTML UTAMA                         -->
+      <!-- ========================================== -->
+
+      <nav
+        id="navbar"
+        class="fixed w-full z-50 py-4 transition-all duration-300"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center group">
+              <img
+                src="image_45d06a.png"
+                alt="POJOK TSEKAWAN"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.classList.remove('hidden');
+                "
+                class="h-10 md:h-12 w-auto object-contain bg-white p-1.5 rounded-lg shadow-[0_0_15px_rgba(245,166,35,0.2)] group-hover:shadow-[0_0_25px_rgba(245,166,35,0.5)] transition-all duration-300 group-hover:scale-105"
+              />
+              <span class="hidden font-display font-bold text-xl text-white"
+                >POJOK<span class="text-brand-accent ml-1">TSEKAWAN</span></span
+              >
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+              <a
+                href="#beranda"
+                class="text-gray-300 hover:text-white font-medium transition-colors text-sm uppercase tracking-wide"
+                >Beranda</a
+              >
+              <a
+                href="#layanan"
+                class="text-gray-300 hover:text-white font-medium transition-colors text-sm uppercase tracking-wide"
+                >Layanan</a
+              >
+              <a
+                href="#paket"
+                class="text-gray-300 hover:text-white font-medium transition-colors text-sm uppercase tracking-wide"
+                >Paket Harga</a
+              >
+              <div class="w-px h-5 bg-gray-700"></div>
+              <button
+                id="loginBtn"
+                title="Login System"
+                class="w-10 h-10 rounded-full bg-brand-primary/10 border border-brand-primary/30 text-brand-primary hover:bg-brand-primary hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all flex items-center justify-center focus:outline-none group"
+              >
+                <i
+                  class="fa-solid fa-user group-hover:scale-110 transition-transform"
+                ></i>
+              </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+              class="md:hidden text-gray-300 hover:text-white text-2xl focus:outline-none"
+            >
+              <i class="fa-solid fa-bars-staggered"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <section
+        id="beranda"
+        class="hero-bg min-h-screen flex items-center pt-24 relative overflow-hidden"
+      >
+        <!-- Animated Blobs -->
+        <div
+          class="absolute top-1/4 left-10 w-64 h-64 bg-brand-primary/20 rounded-full blur-[80px] animate-float"
+        ></div>
+        <div
+          class="absolute bottom-1/4 right-10 w-80 h-80 bg-brand-accent/10 rounded-full blur-[100px] animate-float-delayed"
+        ></div>
+
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="text-left">
+              <div
+                class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 border-brand-primary/30"
+              >
+                <span class="relative flex h-3 w-3">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-3 w-3 bg-brand-accent"
+                  ></span>
+                </span>
+                <span
+                  class="text-sm font-semibold text-gray-200 uppercase tracking-wider"
+                  >Jaringan Fiber Optic 100%</span
+                >
+              </div>
+
+              <h1
+                class="reveal delay-100 font-display text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+              >
+                Internet Tanpa <br />
+                Batas Untuk <br />
+                <span class="text-gradient">Gaya Hidupmu.</span>
+              </h1>
+
+              <p
+                class="reveal delay-200 text-lg md:text-xl text-gray-400 mb-8 max-w-lg leading-relaxed"
+              >
+                Tingkatkan produktivitas dan nikmati hiburan tanpa *buffering*.
+                Kecepatan stabil, harga transparan, tanpa batasan FUP.
+              </p>
+
+              <div class="reveal delay-300 flex flex-wrap gap-4">
+                <a
+                  href="#paket"
+                  class="bg-brand-primary text-white font-bold text-lg px-8 py-4 rounded-full hover:bg-blue-600 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] transition-all transform hover:-translate-y-1 flex items-center gap-2"
+                >
+                  Lihat Paket <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a
+                  href="#coverage"
+                  class="glass-card text-white font-bold text-lg px-8 py-4 rounded-full hover:bg-white/10 transition-all flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-location-dot text-brand-accent"></i> Cek
+                  Area
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Image/Visual -->
+            <div class="hidden lg:block reveal delay-200 relative">
+              <!-- Glass Panel Decor -->
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-brand-primary to-brand-accent rounded-[2rem] blur opacity-20"
+              ></div>
+              <div
+                class="relative glass-card p-8 rounded-[2rem] border border-white/10"
+              >
+                <div class="flex justify-between items-center mb-6">
+                  <div>
+                    <p class="text-gray-400 text-sm mb-1">Status Jaringan</p>
+                    <p
+                      class="text-2xl font-bold text-white flex items-center gap-2"
+                    >
+                      <i class="fa-solid fa-circle-check text-green-400"></i>
+                      Optimal
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-gray-400 text-sm mb-1">Ping</p>
+                    <p class="text-2xl font-bold text-brand-primary">12 ms</p>
+                  </div>
+                </div>
+                <div
+                  class="h-40 w-full bg-brand-800 rounded-xl relative overflow-hidden flex items-end p-4"
+                >
+                  <!-- Fake Graph -->
+                  <svg
+                    class="absolute bottom-0 left-0 w-full"
+                    viewBox="0 0 100 30"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M0,30 L0,15 C5,15 10,25 20,20 C30,15 40,5 50,10 C60,15 70,25 80,15 C90,5 95,20 100,10 L100,30 Z"
+                      fill="rgba(59,130,246,0.2)"
+                    ></path>
+                    <path
+                      d="M0,15 C5,15 10,25 20,20 C30,15 40,5 50,10 C60,15 70,25 80,15 C90,5 95,20 100,10"
+                      fill="none"
+                      stroke="#3B82F6"
+                      stroke-width="2"
+                    ></path>
+                  </svg>
+                  <div
+                    class="relative z-10 w-full flex justify-between text-xs text-gray-500 font-mono"
+                  >
+                    <span>Download: 35.5 Mbps</span>
+                    <span>Upload: 15.2 Mbps</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Stats Badge -->
+              <div
+                class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl flex items-center gap-4 animate-float"
+              >
+                <div
+                  class="w-12 h-12 rounded-full bg-brand-accent/20 flex items-center justify-center text-brand-accent text-xl"
+                >
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                  <p
+                    class="text-2xl font-bold text-white leading-none counter"
+                    data-target="10000"
+                  >
+                    10,000+
+                  </p>
+                  <p class="text-xs text-gray-400 mt-1">Pelanggan Aktif</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="layanan"
+        class="py-24 relative bg-brand-900 border-t border-white/5"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+            <h2
+              class="text-brand-primary font-bold tracking-widest uppercase text-sm mb-3"
+            >
+              Keunggulan Layanan
+            </h2>
+            <h3
+              class="font-display text-4xl md:text-5xl font-bold text-white mb-6"
+            >
+              Mengapa Memilih <span class="text-gradient">PojokTsekawan?</span>
+            </h3>
+            <p class="text-gray-400 text-lg">
+              Infrastruktur modern yang dibangun khusus untuk memberikan
+              pengalaman internet terbaik tanpa kompromi.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div
+              class="glass-card hover-lift p-8 rounded-2xl reveal delay-100 group"
+            >
+              <div
+                class="w-16 h-16 rounded-2xl bg-brand-primary/10 flex items-center justify-center text-brand-primary text-3xl mb-6 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300"
+              >
+                <i class="fa-solid fa-wifi"></i>
+              </div>
+              <h4 class="text-xl font-bold text-white mb-3">Koneksi Stabil</h4>
+              <p class="text-gray-400 leading-relaxed">
+                Kecepatan stabil tanpa FUP, cocok untuk kerja dan hiburan.
+              </p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div
+              class="glass-card hover-lift p-8 rounded-2xl reveal delay-200 group"
+            >
+              <div
+                class="w-16 h-16 rounded-2xl bg-brand-accent/10 flex items-center justify-center text-brand-accent text-3xl mb-6 group-hover:scale-110 group-hover:bg-brand-accent group-hover:text-brand-900 transition-all duration-300"
+              >
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h4 class="text-xl font-bold text-white mb-3">Respon Cepat</h4>
+              <p class="text-gray-400 leading-relaxed">
+                Tim teknisi kami siap membantu 24/7 jika terjadi kendala.
+              </p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div
+              class="glass-card hover-lift p-8 rounded-2xl reveal delay-300 group"
+            >
+              <div
+                class="w-16 h-16 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-400 text-3xl mb-6 group-hover:scale-110 group-hover:bg-green-500 group-hover:text-white transition-all duration-300"
+              >
+                <i class="fa-solid fa-wallet"></i>
+              </div>
+              <h4 class="text-xl font-bold text-white mb-3">
+                Harga Bersahabat
+              </h4>
+              <p class="text-gray-400 leading-relaxed">
+                Mulai dari 100rb-an per bulan, cocok untuk semua kalangan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="paket" class="py-24 bg-[#0d1428] relative">
+        <!-- Decoration -->
+        <div
+          class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-primary/5 to-transparent pointer-events-none"
+        ></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+            <h2
+              class="text-brand-accent font-bold tracking-widest uppercase text-sm mb-3"
+            >
+              Paket Internet
+            </h2>
+            <h3
+              class="font-display text-4xl md:text-5xl font-bold text-white mb-6"
+            >
+              Pilih Kecepatan <span class="text-gradient-blue">Impianmu</span>
+            </h3>
+            <p class="text-gray-400 text-lg">
+              Semua paket sudah termasuk Gratis Pemasangan, Peminjaman Router
+              Wi-Fi, dan Dukungan Teknis Prioritas.
+            </p>
+          </div>
+
+          <!-- Standard Packages (Grid 3) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Package: IRIT -->
+            <div
+              class="glass-card rounded-3xl p-8 hover-lift reveal delay-100 flex flex-col h-full"
+            >
+              <div class="mb-8">
+                <span
+                  class="px-3 py-1 text-xs font-bold uppercase tracking-wider text-gray-300 bg-gray-800 rounded-full"
+                  >Basic</span
+                >
+                <h4
+                  class="text-3xl font-display font-bold text-white mt-4 mb-2"
+                >
+                  Irit
+                </h4>
+                <div class="flex items-end gap-1">
+                  <span class="text-2xl text-gray-400">Rp</span>
+                  <span class="text-5xl font-bold text-white"
+                    >120<span class="text-2xl">k</span></span
+                  >
+                  <span class="text-gray-400 mb-1">/bln</span>
+                </div>
+              </div>
+              <div
+                class="mb-8 p-4 bg-brand-900/50 rounded-xl border border-white/5"
+              >
+                <p class="text-center font-bold text-brand-primary text-xl">
+                  7 Mbps
+                  <span class="text-sm text-gray-400 font-normal block mt-1"
+                    >Kecepatan Maksimal</span
+                  >
+                </p>
+              </div>
+              <ul class="space-y-4 text-gray-300 mb-8 flex-grow">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> Cocok
+                  untuk 2-3 Perangkat
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> Browsing
+                  & Sosial Media
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> 100%
+                  Unlimited Kuota
+                </li>
+              </ul>
+              <button
+                class="btn-daftar w-full py-4 text-center rounded-xl border border-white/20 text-white font-bold hover:bg-white hover:text-brand-900 transition-colors"
+                data-paket="irit"
+              >
+                Pilih Paket
+              </button>
+            </div>
+
+            <!-- Package: SAUNG (Highlighted) -->
+            <div
+              class="glow-border rounded-3xl reveal delay-200 transform md:-translate-y-4"
+            >
+              <div
+                class="bg-brand-800 rounded-3xl p-8 h-full flex flex-col relative overflow-hidden"
+              >
+                <!-- Best value badge -->
+                <div
+                  class="absolute top-6 right-6 bg-brand-accent text-brand-900 text-xs font-bold px-3 py-1 rounded-full animate-pulse"
+                >
+                  POPULER
+                </div>
+
+                <div class="mb-8">
+                  <span
+                    class="px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-primary/20 rounded-full"
+                    >Standard</span
+                  >
+                  <h4
+                    class="text-3xl font-display font-bold text-white mt-4 mb-2"
+                  >
+                    Saung
+                  </h4>
+                  <div class="flex items-end gap-1">
+                    <span class="text-2xl text-brand-accent">Rp</span>
+                    <span class="text-5xl font-bold text-white"
+                      >136<span class="text-2xl">.5k</span></span
+                    >
+                    <span class="text-gray-400 mb-1">/bln</span>
+                  </div>
+                </div>
+                <div
+                  class="mb-8 p-4 bg-brand-900/80 rounded-xl border border-brand-primary/30 relative overflow-hidden"
+                >
+                  <div class="absolute inset-0 bg-brand-primary/10"></div>
+                  <p
+                    class="text-center font-bold text-white text-xl relative z-10"
+                  >
+                    10 Mbps
+                    <span class="text-sm text-gray-300 font-normal block mt-1"
+                      >Kecepatan Maksimal</span
+                    >
+                  </p>
+                </div>
+                <ul class="space-y-4 text-gray-200 mb-8 flex-grow">
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-brand-accent mt-1"
+                    ></i>
+                    Cocok untuk 3-5 Perangkat
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-brand-accent mt-1"
+                    ></i>
+                    Streaming Video Lancar
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-brand-accent mt-1"
+                    ></i>
+                    100% Unlimited Kuota
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      class="fa-solid fa-circle-check text-brand-accent mt-1"
+                    ></i>
+                    Gratis IP Public Dinamis
+                  </li>
+                </ul>
+                <button
+                  class="btn-daftar w-full py-4 text-center rounded-xl bg-brand-primary text-white font-bold hover:bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-colors mt-auto"
+                  data-paket="saung"
+                >
+                  Pilih Paket
+                </button>
+              </div>
+            </div>
+
+            <!-- Package: GUYUB (Previously IMAH) -->
+            <div
+              class="glass-card rounded-3xl p-8 hover-lift reveal delay-300 flex flex-col h-full"
+            >
+              <div class="mb-8">
+                <span
+                  class="px-3 py-1 text-xs font-bold uppercase tracking-wider text-purple-400 bg-purple-400/10 rounded-full"
+                  >Pro</span
+                >
+                <h4
+                  class="text-3xl font-display font-bold text-white mt-4 mb-2"
+                >
+                  Guyub
+                </h4>
+                <div class="flex items-end gap-1">
+                  <span class="text-2xl text-gray-400">Rp</span>
+                  <span class="text-5xl font-bold text-white"
+                    >177<span class="text-2xl">.5k</span></span
+                  >
+                  <span class="text-gray-400 mb-1">/bln</span>
+                </div>
+              </div>
+              <div
+                class="mb-8 p-4 bg-brand-900/50 rounded-xl border border-white/5"
+              >
+                <p class="text-center font-bold text-purple-400 text-xl">
+                  15 Mbps
+                  <span class="text-sm text-gray-400 font-normal block mt-1"
+                    >Kecepatan Maksimal</span
+                  >
+                </p>
+              </div>
+              <ul class="space-y-4 text-gray-300 mb-8 flex-grow">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> Cocok
+                  untuk 5-7 Perangkat
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> WFH &
+                  Sekolah Online
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-check text-green-400 mt-1"></i> 100%
+                  Unlimited Kuota
+                </li>
+              </ul>
+              <button
+                class="btn-daftar w-full py-4 text-center rounded-xl border border-white/20 text-white font-bold hover:bg-white hover:text-brand-900 transition-colors mt-auto"
+                data-paket="guyub"
+              >
+                Pilih Paket
+              </button>
+            </div>
+          </div>
+
+          <!-- Premium Packages (Grid 2 Bottom) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Package: DAGO -->
+            <div
+              class="glass-card rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 hover-lift reveal delay-100 border-l-4 border-l-blue-400"
+            >
+              <div class="flex-1 w-full">
+                <div class="flex items-center gap-3 mb-2">
+                  <h4 class="text-2xl font-display font-bold text-white">
+                    Dago
+                  </h4>
+                  <span
+                    class="bg-blue-500/20 text-blue-400 text-xs font-bold px-2 py-1 rounded"
+                    >GAMER</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-4">
+                  Ping rendah untuk Gaming & Smart Home.
+                </p>
+                <div class="flex items-center gap-4">
+                  <span class="text-3xl font-bold text-white"
+                    >25
+                    <span class="text-lg text-gray-400 font-normal"
+                      >Mbps</span
+                    ></span
+                  >
+                  <div class="w-px h-8 bg-gray-700"></div>
+                  <span class="text-2xl font-bold text-white"
+                    >Rp 237.500
+                    <span class="text-sm text-gray-400 font-normal"
+                      >/bln</span
+                    ></span
+                  >
+                </div>
+              </div>
+              <button
+                class="btn-daftar w-full sm:w-auto shrink-0 px-8 py-4 bg-white/10 hover:bg-white text-white hover:text-brand-900 font-bold rounded-xl transition-colors text-center border border-white/20"
+                data-paket="dago"
+              >
+                Ambil Dago
+              </button>
+            </div>
+
+            <!-- Package: BOCIMI -->
+            <div
+              class="bg-gradient-to-r from-brand-800 to-brand-900 rounded-3xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 hover-lift reveal delay-200 border border-brand-accent/30 shadow-[0_0_30px_rgba(245,166,35,0.1)] relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 w-32 h-32 bg-brand-accent/10 rounded-full blur-2xl"
+              ></div>
+              <div class="flex-1 w-full relative z-10">
+                <div class="flex items-center gap-3 mb-2">
+                  <h4
+                    class="text-2xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-200"
+                  >
+                    Bocimi
+                  </h4>
+                  <span
+                    class="bg-brand-accent/20 text-brand-accent text-xs font-bold px-2 py-1 rounded border border-brand-accent/50"
+                    >ULTIMA</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-4">
+                  Performa maksimal untuk kreator konten & bisnis.
+                </p>
+                <div class="flex items-center gap-4">
+                  <span class="text-3xl font-bold text-white"
+                    >35
+                    <span class="text-lg text-gray-400 font-normal"
+                      >Mbps</span
+                    ></span
+                  >
+                  <div class="w-px h-8 bg-gray-700"></div>
+                  <span class="text-2xl font-bold text-white"
+                    >Rp 293.500
+                    <span class="text-sm text-gray-400 font-normal"
+                      >/bln</span
+                    ></span
+                  >
+                </div>
+              </div>
+              <button
+                class="btn-daftar w-full sm:w-auto shrink-0 px-8 py-4 bg-brand-accent hover:bg-yellow-400 text-brand-900 font-bold rounded-xl transition-colors text-center shadow-[0_0_15px_rgba(245,166,35,0.4)] relative z-10"
+                data-paket="bocimi"
+              >
+                Ambil Bocimi
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="coverage"
+        class="py-20 relative bg-brand-primary overflow-hidden"
+      >
+        <!-- Abstract BG shapes -->
+        <div class="absolute top-0 right-0 w-full h-full opacity-10">
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            class="w-full h-full"
+          >
+            <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="url(#grid)"></path>
+            <defs>
+              <pattern
+                id="grid"
+                width="10"
+                height="10"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 10 0 L 0 0 0 10"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="0.5"
+                ></path>
+              </pattern>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center reveal">
+          <h2
+            class="font-display text-3xl md:text-4xl font-bold text-white mb-4"
+          >
+            Cek Ketersediaan Jaringan
+          </h2>
+          <p class="text-blue-100 mb-8 text-lg">
+            Masukkan kecamatan atau kelurahan Anda untuk mengetahui apakah
+            wilayah Anda sudah masuk dalam jangkauan PojokNet.
+          </p>
+
+          <form
+            class="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto bg-white/10 p-2 rounded-2xl backdrop-blur-md border border-white/20"
+          >
+            <div class="relative flex-grow">
+              <i
+                class="fa-solid fa-location-dot absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+              <input
+                type="text"
+                placeholder="Contoh: Sukabumi, Cisaat..."
+                class="w-full bg-white text-gray-900 pl-12 pr-4 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-accent"
+              />
+            </div>
+            <button
+              type="button"
+              class="bg-brand-900 hover:bg-gray-800 text-white font-bold py-4 px-8 rounded-xl transition-colors whitespace-nowrap"
+            >
+              Cek Lokasi
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Modal Login Popup -->
+      <div
+        id="loginModal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center"
+      >
+        <!-- Overlay -->
+        <div
+          class="absolute inset-0 bg-brand-900/80 backdrop-blur-sm"
+          id="modalOverlay"
+        ></div>
+
+        <!-- Modal Content -->
+        <div
+          class="relative glass-card w-full max-w-md mx-4 p-8 rounded-2xl border border-white/10 transform transition-all duration-300 scale-95 opacity-0"
+          id="modalContent"
+        >
+          <button
+            id="closeModalBtn"
+            class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-brand-primary/20 text-gray-400 hover:text-white transition-colors"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <div class="text-center mb-8">
+            <div
+              class="w-16 h-16 bg-brand-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-primary text-2xl border border-brand-primary/30"
+            >
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">
+              Sistem Login
+            </h3>
+            <p class="text-gray-400 text-sm mt-1">
+              Masuk untuk mengelola sistem PojokNet
+            </p>
+          </div>
+
+          <form id="loginForm" class="space-y-5">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Username</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="text"
+                  id="usernameInput"
+                  required
+                  class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all placeholder-gray-600"
+                  placeholder="Masukkan username"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Password</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="password"
+                  id="passwordInput"
+                  required
+                  class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all placeholder-gray-600"
+                  placeholder="••••••••"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Role Akses</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-user-shield absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 z-10"
+                ></i>
+                <!-- Mengganti select dropdown menjadi input readonly yang terkunci -->
+                <input
+                  type="text"
+                  id="roleSelect"
+                  value="Admin"
+                  readonly
+                  class="w-full bg-brand-900/50 border border-white/10 text-gray-400 font-medium rounded-xl pl-11 pr-4 py-3 focus:outline-none cursor-not-allowed select-none"
+                />
+                <i
+                  class="fa-solid fa-lock absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none text-xs z-10"
+                ></i>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-brand-primary text-white font-bold py-3.5 rounded-xl hover:bg-blue-600 transition-all shadow-[0_0_15px_rgba(59,130,246,0.3)] hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] mt-4 flex items-center justify-center gap-2"
+            >
+              Masuk Sistem <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal Pendaftaran Popup -->
+      <div
+        id="registerModal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center overflow-y-auto pt-20 pb-10"
+      >
+        <!-- Overlay -->
+        <div
+          class="fixed inset-0 bg-brand-900/80 backdrop-blur-sm"
+          id="registerModalOverlay"
+        ></div>
+
+        <!-- Modal Content -->
+        <div
+          class="relative glass-card w-full max-w-lg mx-4 p-8 rounded-2xl border border-white/10 transform transition-all duration-300 scale-95 opacity-0 my-auto"
+          id="registerModalContent"
+        >
+          <button
+            id="closeRegisterModalBtn"
+            class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/5 hover:bg-brand-primary/20 text-gray-400 hover:text-white transition-colors"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+          <div class="text-center mb-6">
+            <div
+              class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 text-green-400 text-2xl border border-green-500/30"
+            >
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">
+              Form Pendaftaran
+            </h3>
+            <p class="text-gray-400 text-sm mt-1">
+              Lengkapi data untuk pemasangan internet
+            </p>
+          </div>
+
+          <form id="registerForm" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Nama Lengkap</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-id-card absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="text"
+                  id="regNama"
+                  required
+                  class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all placeholder-gray-600"
+                  placeholder="Sesuai KTP"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Nomor WhatsApp</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-brands fa-whatsapp absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="tel"
+                  id="regWa"
+                  required
+                  class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all placeholder-gray-600"
+                  placeholder="Contoh: 0812xxxxxx"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Pilihan Paket</label
+              >
+              <div class="relative">
+                <i
+                  class="fa-solid fa-wifi absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 z-10"
+                ></i>
+                <select
+                  id="paketSelect"
+                  required
+                  class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl pl-11 pr-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all appearance-none cursor-pointer relative z-0"
+                >
+                  <option value="" disabled selected class="text-gray-500">
+                    Pilih Paket Internet...
+                  </option>
+                  <option value="irit" class="bg-brand-900 text-white">
+                    Irit - 7 Mbps (Rp 120k)
+                  </option>
+                  <option value="saung" class="bg-brand-900 text-white">
+                    Saung - 10 Mbps (Rp 136.5k)
+                  </option>
+                  <option value="guyub" class="bg-brand-900 text-white">
+                    Guyub - 15 Mbps (Rp 177.5k)
+                  </option>
+                  <option value="dago" class="bg-brand-900 text-white">
+                    Dago - 25 Mbps (Rp 237.5k)
+                  </option>
+                  <option value="bocimi" class="bg-brand-900 text-white">
+                    Bocimi - 35 Mbps (Rp 293.5k)
+                  </option>
+                </select>
+                <i
+                  class="fa-solid fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 pointer-events-none text-xs z-10"
+                ></i>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Alamat Lengkap Pemasangan</label
+              >
+              <textarea
+                id="regAlamat"
+                required
+                rows="3"
+                class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all placeholder-gray-600 resize-none"
+                placeholder="Nama Jalan, RT/RW, Desa/Kelurahan, Kecamatan..."
+              ></textarea>
+            </div>
+
+            <!-- UPDATED: Bagian Upload dengan Fitur Preview -->
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-1"
+                >Upload Foto Depan Rumah</label
+              >
+              <div
+                class="relative flex items-center justify-center w-full"
+                id="uploadContainer"
+              >
+                <label
+                  class="flex flex-col items-center justify-center w-full h-32 border-2 border-white/10 border-dashed rounded-xl cursor-pointer bg-brand-900/50 hover:bg-brand-primary/10 hover:border-brand-primary/50 transition-all relative overflow-hidden group"
+                >
+                  <!-- Placeholder Text -->
+                  <div
+                    id="uploadPlaceholder"
+                    class="flex flex-col items-center justify-center pt-5 pb-6 text-gray-400 group-hover:text-white transition-all duration-300 z-10 bg-brand-900/60 w-full h-full absolute inset-0"
+                  >
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl mb-2"></i>
+                    <p class="text-sm">
+                      <span class="font-semibold text-brand-primary"
+                        >Klik untuk pilih foto</span
+                      >
+                    </p>
+                    <p class="text-xs mt-1 text-gray-500">
+                      Maks. 5MB (JPG, PNG)
+                    </p>
+                  </div>
+                  <!-- Image Preview element -->
+                  <img
+                    id="imagePreview"
+                    class="absolute inset-0 w-full h-full object-cover hidden z-0"
+                    alt="Preview Foto Rumah"
+                  />
+                  <input
+                    type="file"
+                    id="regFoto"
+                    class="hidden"
+                    accept="image/*"
+                    required
+                  />
+                </label>
+              </div>
+              <p
+                id="fileNameDisplay"
+                class="text-xs text-green-400 mt-2 hidden text-center font-medium animate-pulse"
+              >
+                <i class="fa-solid fa-circle-check mr-1"></i> Foto berhasil
+                disiapkan!
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-green-500 text-white font-bold py-3.5 rounded-xl hover:bg-green-600 transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:shadow-[0_0_25px_rgba(34,197,94,0.5)] mt-6 flex items-center justify-center gap-2"
+            >
+              Kirim Pendaftaran <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <footer class="bg-brand-900 pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <!-- Brand Info -->
+            <div class="col-span-1 md:col-span-2">
+              <div class="flex items-center gap-3 mb-6">
+                <img
+                  src="image_45d06a.png"
+                  alt="POJOK TSEKAWAN"
+                  onerror="
+                    this.style.display = 'none';
+                    this.nextElementSibling.classList.remove('hidden');
+                  "
+                  class="h-12 md:h-14 w-auto object-contain bg-white p-1.5 rounded-lg"
+                />
+                <span class="hidden font-display font-bold text-2xl text-white"
+                  >POJOK<span class="text-brand-accent ml-1"
+                    >TSEKAWAN</span
+                  ></span
+                >
+              </div>
+              <p class="text-gray-400 text-sm leading-relaxed mb-8 max-w-md">
+                Provider internet lokal terpercaya yang didedikasikan untuk
+                memberikan konektivitas tanpa batas dengan infrastruktur fiber
+                optic berstandar tinggi.
+              </p>
+              <div class="flex space-x-4">
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-all"
+                  ><i class="fa-brands fa-facebook-f"></i
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-all"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-all"
+                  ><i class="fa-brands fa-twitter"></i
+                ></a>
+              </div>
+            </div>
+
+            <!-- Links -->
+            <div>
+              <h4 class="text-white font-bold mb-6 tracking-wider text-sm">
+                PERUSAHAAN
+              </h4>
+              <ul class="space-y-3 text-gray-400 text-sm">
+                <li>
+                  <a href="#" class="hover:text-brand-primary transition-colors"
+                    >Tentang Kami</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-primary transition-colors"
+                    >Karir</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-primary transition-colors"
+                    >Syarat & Ketentuan</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="hover:text-brand-primary transition-colors"
+                    >Kebijakan Privasi</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Contact -->
+            <div>
+              <h4 class="text-white font-bold mb-6 tracking-wider text-sm">
+                HUBUNGI KAMI
+              </h4>
+              <ul class="space-y-4 text-gray-400 text-sm">
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-headset text-brand-primary mt-1"></i>
+                  <div>
+                    <p class="text-white font-medium">Customer Service</p>
+                    <p>0813-8388-6499</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="fa-solid fa-envelope text-brand-primary mt-1"></i>
+                  <div>
+                    <p class="text-white font-medium">Email</p>
+                    <p>support@pojoknetwork.id</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          >
+            <p class="text-gray-500 text-sm">
+              &copy; 2026 POJOK NETWORK — CV. Pojok Teknologi Sekawan. All
+              rights reserved.
+            </p>
+            <div class="flex gap-4 text-gray-500 text-sm">
+              <span
+                >Dibuat dengan
+                <i class="fa-solid fa-heart text-red-500 mx-1"></i> untuk
+                Internet Lebih Baik</span
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Floating WhatsApp Button -->
+      <a
+        href="https://wa.me/6281383886499?text=Halo%20PojokNet,%20saya%20tertarik%20dengan%20layanan%20internet%20Anda."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="fixed bottom-8 right-8 z-[90] group flex items-center justify-center"
+      >
+        <!-- Ripple Effect -->
+        <span
+          class="absolute w-full h-full rounded-full bg-green-500 opacity-60 animate-ping"
+        ></span>
+
+        <!-- Tooltip -->
+        <div
+          class="absolute right-16 bg-white text-brand-900 text-sm font-bold py-2 px-4 rounded-xl shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 whitespace-nowrap before:content-[''] before:absolute before:top-1/2 before:-right-2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-l-white"
+        >
+          Tanya via WhatsApp
+        </div>
+
+        <!-- Main Button -->
+        <div
+          class="relative bg-green-500 hover:bg-green-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.5)] transition-all duration-300 transform group-hover:scale-110 group-hover:-translate-y-1"
+        >
+          <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </div>
+      </a>
+    </div>
+    <!-- PENUTUP WRAPPER LANDING PAGE -->
+
+    <!-- ========================================== -->
+    <!-- DASHBOARD KHUSUS PELANGGAN (USER)          -->
+    <!-- ========================================== -->
+    <div
+      id="customerDashboardView"
+      class="hidden min-h-screen bg-[#0d1428] text-white font-sans w-full flex-col"
+    >
+      <!-- Topbar Pelanggan -->
+      <header
+        class="bg-brand-800/80 backdrop-blur-md border-b border-white/5 p-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-10"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 bg-gradient-to-tr from-brand-primary to-blue-400 rounded-xl flex items-center justify-center shadow-lg"
+          >
+            <i class="fa-solid fa-wifi text-white text-lg"></i>
+          </div>
+          <span class="font-display font-bold text-xl text-white tracking-tight"
+            >Pojok<span class="text-brand-primary">Net</span></span
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right hidden sm:block">
+            <p
+              id="custDashUsername"
+              class="text-sm font-bold text-white leading-tight"
+            >
+              Nama Pelanggan
+            </p>
+            <span
+              class="inline-block mt-0.5 text-[10px] bg-brand-primary/20 text-brand-primary px-2 py-0.5 rounded uppercase font-bold tracking-wider"
+              >Area Pelanggan</span
+            >
+          </div>
+          <div class="w-px h-8 bg-white/10 hidden sm:block"></div>
+          <button
+            id="logoutCustBtn"
+            class="w-10 h-10 rounded-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white hover:shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center"
+            title="Keluar Halaman"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Pelanggan -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto w-full">
+        <!-- Welcome Banner -->
+        <div
+          class="glass-card p-6 md:p-8 rounded-3xl border border-brand-primary/20 bg-gradient-to-r from-brand-primary/10 to-transparent relative overflow-hidden mb-8"
+        >
+          <div
+            class="absolute right-0 top-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-[80px]"
+          ></div>
+          <h2
+            class="text-2xl md:text-4xl font-display font-bold mb-3 relative z-10"
+          >
+            Halo,
+            <span id="custWelcomeName" class="text-brand-primary">User</span>!
+            👋
+          </h2>
+          <p class="text-gray-400 text-lg max-w-2xl relative z-10">
+            Formulir pendaftaran Anda berhasil kami terima. Tim teknisi PojokNet
+            sedang meninjau lokasi Anda sebelum proses instalasi dilakukan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Status Pemasangan -->
+          <div
+            class="glass-card p-6 rounded-3xl border-t-4 border-t-brand-accent relative overflow-hidden group"
+          >
+            <div
+              class="absolute -right-6 -top-6 text-brand-accent/10 text-8xl group-hover:scale-110 transition-transform"
+            >
+              <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+            <div class="relative z-10">
+              <h3
+                class="font-bold text-xl mb-6 text-white flex items-center gap-2"
+              >
+                <i class="fa-solid fa-signal text-brand-accent"></i> Status
+                Layanan
+              </h3>
+              <div
+                class="mb-6 p-4 bg-brand-900/50 rounded-xl border border-white/5"
+              >
+                <p class="text-sm text-gray-400 mb-1">Paket Pilihan</p>
+                <p
+                  id="custPackageName"
+                  class="text-2xl font-display font-bold text-white"
+                >
+                  Paket
+                </p>
+              </div>
+              <div>
+                <p class="text-sm text-gray-400 mb-2">Proses Saat Ini</p>
+                <span
+                  class="px-4 py-2 bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 rounded-xl text-sm font-bold flex items-center gap-2 w-max shadow-[0_0_15px_rgba(234,179,8,0.2)]"
+                >
+                  <i class="fa-solid fa-clock fa-spin"></i> Menunggu Survei
+                  Lokasi
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Tagihan -->
+          <div
+            class="glass-card p-6 rounded-3xl border-t-4 border-t-green-500 relative overflow-hidden group"
+          >
+            <div
+              class="absolute -right-6 -top-6 text-green-500/10 text-8xl group-hover:scale-110 transition-transform"
+            >
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <div class="relative z-10 flex flex-col h-full">
+              <h3
+                class="font-bold text-xl mb-6 text-white flex items-center gap-2"
+              >
+                <i class="fa-solid fa-wallet text-green-500"></i> Informasi
+                Tagihan
+              </h3>
+              <div
+                class="flex-1 flex flex-col items-center justify-center py-6 text-center bg-brand-900/50 rounded-xl border border-white/5"
+              >
+                <div
+                  class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center text-green-400 text-3xl mb-4"
+                >
+                  <i class="fa-solid fa-check-double"></i>
+                </div>
+                <p class="text-xl font-bold text-white">Belum Ada Tagihan</p>
+                <p class="text-sm text-gray-400 mt-2 max-w-[250px]">
+                  Tagihan pertama Anda akan muncul di sini setelah layanan
+                  internet aktif.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 5. DASHBOARD ADMIN / OWNER / TEKNISI       -->
+    <!-- ========================================== -->
+    <div
+      id="dashboardView"
+      class="hidden min-h-screen bg-brand-900 text-white font-sans w-full"
+    >
+      <!-- Sidebar -->
+      <aside
+        class="w-64 bg-brand-800 border-r border-white/5 hidden md:flex flex-col"
+      >
+        <div class="p-6 flex items-center gap-3 border-b border-white/5">
+          <div
+            class="w-8 h-8 bg-brand-primary rounded-lg flex items-center justify-center"
+          >
+            <i class="fa-solid fa-wifi text-white text-sm"></i>
+          </div>
+          <span class="font-display font-bold text-xl text-white tracking-tight"
+            >Pojok<span class="text-brand-primary">Net</span></span
+          >
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+          <a
+            href="#"
+            data-target="dash-overview"
+            class="dash-nav-item flex items-center gap-3 px-4 py-3 bg-brand-primary/20 text-brand-primary rounded-xl transition-colors font-medium"
+          >
+            <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+          </a>
+          <a
+            href="#"
+            data-target="dash-pelanggan"
+            class="dash-nav-item flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-white/5 hover:text-white rounded-xl transition-colors font-medium"
+          >
+            <i class="fa-solid fa-users w-5"></i> Data Pelanggan
+          </a>
+          <a
+            href="#"
+            data-target="dash-tiket"
+            class="dash-nav-item flex items-center justify-between gap-3 px-4 py-3 text-gray-400 hover:bg-white/5 hover:text-white rounded-xl transition-colors font-medium"
+          >
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-ticket w-5"></i> Tiket Bantuan
+            </div>
+            <span
+              class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"
+              >3</span
+            >
+          </a>
+          <a
+            href="#"
+            data-target="dash-tagihan"
+            class="dash-nav-item flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-white/5 hover:text-white rounded-xl transition-colors font-medium"
+          >
+            <i class="fa-solid fa-wallet w-5"></i> Tagihan / Invoice
+          </a>
+          <a
+            href="#"
+            data-target="dash-pengaturan"
+            class="dash-nav-item flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-white/5 hover:text-white rounded-xl transition-colors font-medium"
+          >
+            <i class="fa-solid fa-gear w-5"></i> Pengaturan
+          </a>
+        </nav>
+        <div class="p-4 border-t border-white/5">
+          <button
+            id="logoutBtn"
+            class="flex items-center gap-3 px-4 py-3 w-full text-red-400 hover:bg-red-500/10 rounded-xl transition-colors font-medium text-left"
+          >
+            <i class="fa-solid fa-right-from-bracket w-5"></i> Keluar Sistem
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 flex flex-col h-screen overflow-y-auto">
+        <!-- Topbar -->
+        <header
+          class="bg-brand-800/80 backdrop-blur-md border-b border-white/5 p-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-10"
+        >
+          <div class="flex items-center gap-4">
+            <button class="md:hidden text-gray-400 hover:text-white">
+              <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            <h1
+              class="text-xl font-bold font-display tracking-wide"
+              id="dashPageTitle"
+            >
+              Dashboard
+              <span
+                class="capitalize text-brand-primary text-sm font-sans ml-2 px-2 py-1 bg-brand-primary/10 rounded"
+                >Admin</span
+              >
+            </h1>
+          </div>
+          <div class="flex items-center gap-5">
+            <button
+              class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors relative"
+            >
+              <i class="fa-solid fa-bell"></i>
+              <span
+                class="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 border-2 border-brand-800 rounded-full"
+              ></span>
+            </button>
+            <div
+              class="flex items-center gap-3 pl-5 border-l border-white/10 cursor-pointer"
+            >
+              <div class="text-right hidden sm:block">
+                <p id="dashAdminUsername" class="text-sm font-bold text-white">
+                  Admin
+                </p>
+              </div>
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-primary to-blue-400 flex items-center justify-center text-white shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+              >
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-4 sm:p-6 lg:p-8 space-y-6">
+          <!-- PAGE 1: OVERVIEW -->
+          <div
+            id="dash-overview"
+            class="dash-page space-y-6 block animate-fade-in"
+          >
+            <!-- Welcome Banner -->
+            <div
+              class="glass-card p-6 md:p-8 rounded-2xl border border-brand-primary/20 bg-gradient-to-r from-brand-primary/10 to-transparent relative overflow-hidden"
+            >
+              <div
+                class="absolute right-0 top-0 w-64 h-64 bg-brand-primary/10 rounded-full blur-[80px]"
+              ></div>
+              <h2 class="text-2xl md:text-3xl font-display font-bold mb-2">
+                Selamat Bertugas! 👋
+              </h2>
+              <p class="text-gray-400 max-w-2xl">
+                Sistem berjalan normal. Hari ini ada
+                <strong class="text-white">3 pendaftaran baru</strong> dan
+                <strong class="text-brand-accent">5 tiket kendala</strong> yang
+                perlu segera ditangani.
+              </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                class="glass-card p-6 rounded-2xl border-t-4 border-t-brand-primary hover-lift"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-brand-primary/20 flex items-center justify-center text-brand-primary text-xl"
+                  >
+                    <i class="fa-solid fa-users"></i>
+                  </div>
+                  <span
+                    class="px-2 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-md"
+                    >+12%</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-1 font-medium">
+                  Total Pelanggan Aktif
+                </p>
+                <h3 class="text-3xl font-bold text-white">10,234</h3>
+              </div>
+
+              <div
+                class="glass-card p-6 rounded-2xl border-t-4 border-t-green-500 hover-lift"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center text-green-400 text-xl"
+                  >
+                    <i class="fa-solid fa-wallet"></i>
+                  </div>
+                  <span
+                    class="px-2 py-1 bg-green-500/20 text-green-400 text-xs font-bold rounded-md"
+                    >+5.2%</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-1 font-medium">
+                  Pendapatan (Bulan Ini)
+                </p>
+                <h3 class="text-3xl font-bold text-white">Rp 84,5M</h3>
+              </div>
+
+              <div
+                class="glass-card p-6 rounded-2xl border-t-4 border-t-brand-accent hover-lift"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-brand-accent/20 flex items-center justify-center text-brand-accent text-xl"
+                  >
+                    <i class="fa-solid fa-ticket"></i>
+                  </div>
+                  <span
+                    class="px-2 py-1 bg-red-500/20 text-red-400 text-xs font-bold rounded-md"
+                    >5 Urgent</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-1 font-medium">
+                  Tiket Kendala Aktif
+                </p>
+                <h3 class="text-3xl font-bold text-white">24</h3>
+              </div>
+
+              <div
+                class="glass-card p-6 rounded-2xl border-t-4 border-t-purple-500 hover-lift"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-400 text-xl"
+                  >
+                    <i class="fa-solid fa-server"></i>
+                  </div>
+                  <span
+                    class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs font-bold rounded-md"
+                    >Normal</span
+                  >
+                </div>
+                <p class="text-gray-400 text-sm mb-1 font-medium">
+                  Uptime Server Jaringan
+                </p>
+                <h3 class="text-3xl font-bold text-white">99.9%</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 2: DATA PELANGGAN -->
+          <div
+            id="dash-pelanggan"
+            class="dash-page space-y-6 hidden animate-fade-in"
+          >
+            <div
+              class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-2"
+            >
+              <div class="relative w-full sm:w-96">
+                <i
+                  class="fa-solid fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"
+                ></i>
+                <input
+                  type="text"
+                  placeholder="Cari ID, Nama..."
+                  class="w-full bg-white/5 border border-white/10 rounded-xl pl-11 pr-4 py-2.5 focus:border-brand-primary outline-none"
+                />
+              </div>
+              <button
+                class="bg-brand-primary px-6 py-2.5 rounded-xl font-bold hover:bg-blue-600 transition-colors"
+              >
+                <i class="fa-solid fa-plus mr-2"></i>Tambah Pelanggan
+              </button>
+            </div>
+            <div
+              class="glass-card rounded-2xl overflow-hidden border border-white/5 overflow-x-auto"
+            >
+              <table class="w-full text-left whitespace-nowrap">
+                <thead class="bg-white/5 text-gray-400 text-sm">
+                  <tr>
+                    <th class="p-4">ID</th>
+                    <th class="p-4">Nama</th>
+                    <th class="p-4">Paket</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-white/5 text-sm"
+                  id="adminPelangganTableBody"
+                >
+                  <tr class="hover:bg-white/5">
+                    <td class="p-4">PN-101</td>
+                    <td class="p-4 font-bold">Budi Santoso</td>
+                    <td class="p-4">Saung (10Mbps)</td>
+                    <td class="p-4">
+                      <span
+                        class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs font-bold"
+                        >Aktif</span
+                      >
+                    </td>
+                    <td class="p-4 text-center text-gray-400">
+                      <i
+                        class="fa-solid fa-pen hover:text-white cursor-pointer mr-3"
+                      ></i
+                      ><i
+                        class="fa-solid fa-ban hover:text-red-400 cursor-pointer"
+                      ></i>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-white/5">
+                    <td class="p-4">PN-102</td>
+                    <td class="p-4 font-bold">Siti Aminah</td>
+                    <td class="p-4">Guyub (15Mbps)</td>
+                    <td class="p-4">
+                      <span
+                        class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs font-bold"
+                        >Isolir</span
+                      >
+                    </td>
+                    <td class="p-4 text-center text-gray-400">
+                      <i
+                        class="fa-solid fa-pen hover:text-white cursor-pointer mr-3"
+                      ></i
+                      ><i
+                        class="fa-solid fa-unlock hover:text-green-400 cursor-pointer"
+                      ></i>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PAGE 3: TIKET BANTUAN -->
+          <div
+            id="dash-tiket"
+            class="dash-page space-y-6 hidden animate-fade-in"
+          >
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-bold text-xl">Kelola Tiket Bantuan</h3>
+              <button
+                class="bg-brand-primary px-4 py-2 rounded-xl font-bold hover:bg-blue-600 transition-colors text-sm"
+              >
+                <i class="fa-solid fa-plus mr-2"></i>Buat Tiket
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Menunggu -->
+              <div
+                class="glass-card p-4 rounded-2xl border-t-2 border-brand-accent"
+              >
+                <h3 class="font-bold mb-4 flex justify-between items-center">
+                  Menunggu Respon
+                  <span class="bg-white/10 text-xs px-2 py-1 rounded">2</span>
+                </h3>
+                <div
+                  class="bg-brand-900/50 p-4 rounded-xl border border-white/5 mb-3"
+                >
+                  <span
+                    class="text-[10px] font-bold bg-red-500/20 text-red-400 px-2 py-1 rounded uppercase"
+                    >Urgent</span
+                  >
+                  <h4 class="font-bold text-sm mt-2">LOS Merah di Modem</h4>
+                  <p class="text-xs text-gray-400 mb-3">
+                    PN-101 (Budi Santoso) - Jl. Merdeka No 12
+                  </p>
+                  <button
+                    class="w-full text-xs bg-brand-primary/20 text-brand-primary py-2 rounded-lg font-bold hover:bg-brand-primary hover:text-white transition-colors"
+                  >
+                    Tugaskan Teknisi
+                  </button>
+                </div>
+                <div
+                  class="bg-brand-900/50 p-4 rounded-xl border border-white/5"
+                >
+                  <span
+                    class="text-[10px] font-bold bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded uppercase"
+                    >Sedang</span
+                  >
+                  <h4 class="font-bold text-sm mt-2">Koneksi Putus Nyambung</h4>
+                  <p class="text-xs text-gray-400 mb-3">
+                    PN-154 (Agus) - Perumahan Asri
+                  </p>
+                  <button
+                    class="w-full text-xs bg-brand-primary/20 text-brand-primary py-2 rounded-lg font-bold hover:bg-brand-primary hover:text-white transition-colors"
+                  >
+                    Tugaskan Teknisi
+                  </button>
+                </div>
+              </div>
+              <!-- Proses -->
+              <div
+                class="glass-card p-4 rounded-2xl border-t-2 border-brand-primary"
+              >
+                <h3 class="font-bold mb-4 flex justify-between items-center">
+                  Sedang Dikerjakan
+                  <span class="bg-white/10 text-xs px-2 py-1 rounded">1</span>
+                </h3>
+                <div
+                  class="bg-brand-900/50 p-4 rounded-xl border border-white/5"
+                >
+                  <span
+                    class="text-[10px] font-bold bg-blue-500/20 text-blue-400 px-2 py-1 rounded uppercase"
+                    >Normal</span
+                  >
+                  <h4 class="font-bold text-sm mt-2">Ganti Password WiFi</h4>
+                  <p class="text-xs text-gray-400 mb-2">PN-102 (Siti Aminah)</p>
+                  <p class="text-xs text-brand-primary mb-3">
+                    <i class="fa-solid fa-person-digging mr-1"></i> Teknisi:
+                    Ujang
+                  </p>
+                  <button
+                    class="w-full text-xs bg-green-500/20 text-green-400 py-2 rounded-lg font-bold hover:bg-green-500 hover:text-white transition-colors"
+                  >
+                    Tandai Selesai
+                  </button>
+                </div>
+              </div>
+              <!-- Selesai -->
+              <div
+                class="glass-card p-4 rounded-2xl border-t-2 border-green-500 opacity-80"
+              >
+                <h3 class="font-bold mb-4 flex justify-between items-center">
+                  Selesai Hari Ini
+                  <span class="bg-white/10 text-xs px-2 py-1 rounded">1</span>
+                </h3>
+                <div
+                  class="bg-brand-900/50 p-4 rounded-xl border border-white/5"
+                >
+                  <h4 class="font-bold text-sm line-through text-gray-400">
+                    Kabel Putus Kena Pohon
+                  </h4>
+                  <p class="text-xs text-gray-500 mt-1">
+                    Diselesaikan pkl 10:30 WIB
+                  </p>
+                  <p class="text-xs text-green-500 mt-2">
+                    <i class="fa-solid fa-check-circle mr-1"></i> Selesai oleh:
+                    Yanto
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAGE 4: TAGIHAN -->
+          <div
+            id="dash-tagihan"
+            class="dash-page space-y-6 hidden animate-fade-in"
+          >
+            <div
+              class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-2"
+            >
+              <div class="flex gap-2">
+                <button
+                  class="bg-white/10 px-4 py-2 rounded-xl text-sm font-bold hover:bg-white/20 transition-colors active"
+                >
+                  Belum Lunas
+                </button>
+                <button
+                  class="text-gray-400 px-4 py-2 rounded-xl text-sm font-bold hover:text-white transition-colors"
+                >
+                  Lunas
+                </button>
+              </div>
+              <button
+                class="bg-green-500 px-4 py-2 rounded-xl font-bold hover:bg-green-600 transition-colors text-sm text-brand-900"
+              >
+                <i class="fa-solid fa-file-export mr-2"></i>Export Rekap
+              </button>
+            </div>
+
+            <div
+              class="glass-card rounded-2xl overflow-hidden border border-white/5 overflow-x-auto"
+            >
+              <div
+                class="p-6 border-b border-white/5 flex justify-between items-center"
+              >
+                <h3 class="font-bold text-lg">Invoice Menunggu Pembayaran</h3>
+              </div>
+              <table class="w-full text-left whitespace-nowrap">
+                <thead class="bg-white/5 text-gray-400 text-sm">
+                  <tr>
+                    <th class="p-4">No. Invoice</th>
+                    <th class="p-4">Pelanggan</th>
+                    <th class="p-4">Paket</th>
+                    <th class="p-4">Jumlah Tagihan</th>
+                    <th class="p-4">Jatuh Tempo</th>
+                    <th class="p-4 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5 text-sm">
+                  <tr class="hover:bg-white/5">
+                    <td class="p-4">INV-2606-001</td>
+                    <td class="p-4 font-bold">Siti Aminah (PN-102)</td>
+                    <td class="p-4 text-gray-400">Guyub (15Mbps)</td>
+                    <td class="p-4 font-bold text-white">Rp 177.500</td>
+                    <td class="p-4">
+                      <span
+                        class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs font-bold"
+                        >Lewat 2 Hari</span
+                      >
+                    </td>
+                    <td class="p-4 text-center">
+                      <button
+                        class="bg-brand-primary/20 text-brand-primary hover:bg-brand-primary hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors mr-2"
+                      >
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Kirim WA
+                      </button>
+                      <button
+                        class="bg-green-500/20 text-green-400 hover:bg-green-500 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                      >
+                        <i class="fa-solid fa-check mr-1"></i> Lunas
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-white/5">
+                    <td class="p-4">INV-2606-005</td>
+                    <td class="p-4 font-bold">Rudi Hermawan (PN-115)</td>
+                    <td class="p-4 text-gray-400">Dago (25Mbps)</td>
+                    <td class="p-4 font-bold text-white">Rp 237.500</td>
+                    <td class="p-4">
+                      <span
+                        class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs font-bold"
+                        >Hari Ini</span
+                      >
+                    </td>
+                    <td class="p-4 text-center">
+                      <button
+                        class="bg-brand-primary/20 text-brand-primary hover:bg-brand-primary hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors mr-2"
+                      >
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Kirim WA
+                      </button>
+                      <button
+                        class="bg-green-500/20 text-green-400 hover:bg-green-500 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
+                      >
+                        <i class="fa-solid fa-check mr-1"></i> Lunas
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PAGE 5: PENGATURAN -->
+          <div
+            id="dash-pengaturan"
+            class="dash-page space-y-6 hidden animate-fade-in"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- System Settings -->
+              <div
+                class="glass-card p-6 rounded-2xl border-t-2 border-brand-primary"
+              >
+                <h3
+                  class="font-bold text-xl mb-6 border-b border-white/10 pb-4 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-sliders text-brand-primary"></i>
+                  Pengaturan Sistem
+                </h3>
+                <div class="space-y-6">
+                  <div
+                    class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors"
+                  >
+                    <div>
+                      <h4 class="font-bold text-white">
+                        Notifikasi WA Otomatis
+                      </h4>
+                      <p class="text-xs text-gray-400 mt-1">
+                        Kirim tagihan otomatis ke pelanggan pada H-3 jatuh
+                        tempo.
+                      </p>
+                    </div>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        value=""
+                        class="sr-only peer"
+                        checked
+                      />
+                      <div
+                        class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"
+                      ></div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors"
+                  >
+                    <div>
+                      <h4 class="font-bold text-white">Isolir Otomatis</h4>
+                      <p class="text-xs text-gray-400 mt-1">
+                        Otomatis matikan koneksi jika telat bayar lebih dari 3
+                        hari.
+                      </p>
+                    </div>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        value=""
+                        class="sr-only peer"
+                        checked
+                      />
+                      <div
+                        class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"
+                      ></div>
+                    </label>
+                  </div>
+
+                  <div
+                    class="flex justify-between items-center p-3 hover:bg-white/5 rounded-xl transition-colors"
+                  >
+                    <div>
+                      <h4 class="font-bold text-white">Maintenance Mode</h4>
+                      <p class="text-xs text-gray-400 mt-1">
+                        Tampilkan halaman perbaikan pada website utama.
+                      </p>
+                    </div>
+                    <label
+                      class="relative inline-flex items-center cursor-pointer"
+                    >
+                      <input type="checkbox" value="" class="sr-only peer" />
+                      <div
+                        class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-accent"
+                      ></div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Profile Settings -->
+              <div
+                class="glass-card p-6 rounded-2xl border-t-2 border-brand-accent"
+              >
+                <h3
+                  class="font-bold text-xl mb-6 border-b border-white/10 pb-4 flex items-center gap-2"
+                >
+                  <i class="fa-solid fa-user-gear text-brand-accent"></i> Profil
+                  Admin
+                </h3>
+                <form class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1"
+                      >Nama Tampilan</label
+                    >
+                    <input
+                      type="text"
+                      value="Admin PojokNet"
+                      class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-brand-primary"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1"
+                      >Nomor WhatsApp Admin</label
+                    >
+                    <input
+                      type="text"
+                      value="6281383886499"
+                      class="w-full bg-brand-900/50 border border-white/10 text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-brand-primary"
+                    />
+                    <p class="text-[10px] text-gray-500 mt-1">
+                      Nomor ini digunakan untuk tombol floating dan penerimaan
+                      pendaftaran.
+                    </p>
+                  </div>
+                  <div class="pt-2">
+                    <button
+                      type="button"
+                      class="bg-brand-primary hover:bg-blue-600 text-white font-bold py-2.5 px-6 rounded-xl transition-colors text-sm"
+                    >
+                      Simpan Perubahan
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 6. FILE JAVASCRIPT (Bisa dipindah ke js)   -->
+    <!-- ========================================== -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. GENERAL UI EFFECTS ---
+        const navbar = document.getElementById("navbar");
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            navbar.classList.add("glass-nav");
+            navbar.classList.remove("py-4");
+            navbar.classList.add("py-2");
+          } else {
+            navbar.classList.remove("glass-nav");
+            navbar.classList.add("py-4");
+            navbar.classList.remove("py-2");
+          }
+        });
+
+        const revealOnScroll = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+                const counter = entry.target.querySelector(".counter");
+                if (counter) animateCounter(counter);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -50px 0px" },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealOnScroll.observe(el));
+
+        function animateCounter(el) {
+          const target = +el.getAttribute("data-target");
+          const step = target / (2000 / 16);
+          let current = 0;
+          const update = () => {
+            current += step;
+            if (current < target) {
+              el.innerText = Math.ceil(current).toLocaleString() + "+";
+              requestAnimationFrame(update);
+            } else {
+              el.innerText = target.toLocaleString() + "+";
+            }
+          };
+          update();
+        }
+
+        // --- 2. TOAST HELPER ---
+        function showToast(message, type = "green") {
+          const toast = document.createElement("div");
+          const icon = type === "blue" ? "fa-info" : "fa-check";
+          toast.className = `fixed top-24 right-4 glass-card border-l-4 border-l-${type}-500 px-6 py-4 rounded-xl text-white z-[110] transform transition-all duration-300 translate-x-[150%] opacity-0 flex items-center gap-4 shadow-2xl`;
+          toast.innerHTML = `
+            <div class="w-10 h-10 rounded-full bg-${type}-500/20 flex items-center justify-center text-${type}-400">
+                <i class="fa-solid ${icon} text-xl"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-md">${type === "blue" ? "Informasi" : "Sukses"}</h4>
+                <p class="text-sm text-gray-300">${message}</p>
+            </div>
+          `;
+          document.body.appendChild(toast);
+          setTimeout(
+            () => toast.classList.remove("translate-x-[150%]", "opacity-0"),
+            10,
+          );
+          setTimeout(() => {
+            toast.classList.add("translate-x-[150%]", "opacity-0");
+            setTimeout(() => toast.remove(), 300);
+          }, 4000);
+        }
+
+        // --- 3. MODAL PENDAFTARAN & DASHBOARD PELANGGAN ---
+        const btnDaftar = document.querySelectorAll(".btn-daftar");
+        const registerModal = document.getElementById("registerModal");
+        const closeRegisterModalBtn = document.getElementById(
+          "closeRegisterModalBtn",
+        );
+        const registerModalOverlay = document.getElementById(
+          "registerModalOverlay",
+        );
+        const registerModalContent = document.getElementById(
+          "registerModalContent",
+        );
+        const registerForm = document.getElementById("registerForm");
+        const paketSelect = document.getElementById("paketSelect");
+        const regFoto = document.getElementById("regFoto");
+        const imagePreview = document.getElementById("imagePreview");
+        const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+        const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+        function openRegisterModal(paketId) {
+          if (paketId) paketSelect.value = paketId;
+          registerModal.classList.remove("hidden");
+          registerModal.classList.add("flex");
+          setTimeout(() => {
+            registerModalContent.classList.remove("scale-95", "opacity-0");
+            registerModalContent.classList.add("scale-100", "opacity-100");
+          }, 10);
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeRegisterModal() {
+          registerModalContent.classList.remove("scale-100", "opacity-100");
+          registerModalContent.classList.add("scale-95", "opacity-0");
+          setTimeout(() => {
+            registerModal.classList.add("hidden");
+            registerModal.classList.remove("flex");
+            document.body.style.overflow = "";
+          }, 300);
+        }
+
+        btnDaftar.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            openRegisterModal(btn.getAttribute("data-paket"));
+          });
+        });
+        closeRegisterModalBtn.addEventListener("click", closeRegisterModal);
+        registerModalOverlay.addEventListener("click", closeRegisterModal);
+
+        if (regFoto) {
+          regFoto.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = function (e) {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove("hidden");
+                uploadPlaceholder.classList.replace(
+                  "bg-brand-900/60",
+                  "bg-brand-900/40",
+                );
+                uploadPlaceholder.style.opacity = "0";
+                fileNameDisplay.classList.remove("hidden");
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+          const labelContainer = regFoto.parentElement;
+          labelContainer.addEventListener("mouseenter", () => {
+            if (!imagePreview.classList.contains("hidden"))
+              uploadPlaceholder.style.opacity = "1";
+          });
+          labelContainer.addEventListener("mouseleave", () => {
+            if (!imagePreview.classList.contains("hidden"))
+              uploadPlaceholder.style.opacity = "0";
+          });
+        }
+
+        // Submit Form Pendaftaran -> Langsung ke WA Admin
+        registerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = registerForm.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+
+          // Ambil data dari input form
+          const nama = document.getElementById("regNama").value;
+          const wa = document.getElementById("regWa").value;
+          const selectEl = document.getElementById("paketSelect");
+          const paket = selectEl.options[selectEl.selectedIndex].text;
+          const alamat = document.getElementById("regAlamat").value;
+
+          // Ubah animasi tombol
+          btn.innerHTML =
+            '<i class="fa-brands fa-whatsapp text-xl animate-pulse"></i> Mengalihkan ke WA...';
+          btn.disabled = true;
+          btn.classList.add("opacity-80", "cursor-not-allowed");
+
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            btn.classList.remove("opacity-80", "cursor-not-allowed");
+
+            // Nomor WhatsApp Admin
+            const adminWaNumber = "6281383886499";
+
+            // Format Template Pesan WA
+            const pesan = `Halo Admin PojokNet, saya ingin mendaftar layanan internet.\n\n*DATA DIRI:*\n- Nama: ${nama}\n- No. WA: ${wa}\n- Paket: ${paket}\n- Alamat: ${alamat}\n\n*PENTING:* Saya sudah menyiapkan foto depan rumah. _(Tunggu sebentar, saya akan melampirkan fotonya di chat ini)._`;
+
+            // Encode teks agar aman untuk URL
+            const waLink = `https://wa.me/${adminWaNumber}?text=${encodeURIComponent(pesan)}`;
+
+            // Reset Form & Preview Foto
+            closeRegisterModal();
+            registerForm.reset();
+            imagePreview.classList.add("hidden");
+            imagePreview.src = "";
+            uploadPlaceholder.style.opacity = "1";
+            uploadPlaceholder.classList.replace(
+              "bg-brand-900/40",
+              "bg-brand-900/60",
+            );
+            fileNameDisplay.classList.add("hidden");
+
+            // Tampilkan Notifikasi dan Buka WhatsApp
+            showToast(`Mengalihkan ke WhatsApp...`, "blue");
+            window.open(waLink, "_blank");
+          }, 1000);
+        });
+
+        // Logout Dashboard Pelanggan
+        const logoutCustBtn = document.getElementById("logoutCustBtn");
+        if (logoutCustBtn) {
+          logoutCustBtn.addEventListener("click", () => {
+            document
+              .getElementById("customerDashboardView")
+              .classList.replace("flex", "hidden");
+            document
+              .getElementById("landingView")
+              .classList.replace("hidden", "block");
+            window.scrollTo(0, 0);
+            showToast("Anda telah keluar dari halaman pelanggan.", "blue");
+          });
+        }
+
+        // --- 4. MODAL LOGIN & SPA DASHBOARD ADMIN TRANSITION ---
+        const loginBtn = document.getElementById("loginBtn");
+        const loginModal = document.getElementById("loginModal");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const modalOverlay = document.getElementById("modalOverlay");
+        const modalContent = document.getElementById("modalContent");
+        const loginForm = document.getElementById("loginForm");
+        const landingView = document.getElementById("landingView");
+        const dashboardView = document.getElementById("dashboardView");
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        function openModal() {
+          loginModal.classList.remove("hidden");
+          loginModal.classList.add("flex");
+          setTimeout(() => {
+            modalContent.classList.remove("scale-95", "opacity-0");
+            modalContent.classList.add("scale-100", "opacity-100");
+          }, 10);
+          document.body.style.overflow = "hidden";
+        }
+        function closeModal() {
+          modalContent.classList.remove("scale-100", "opacity-100");
+          modalContent.classList.add("scale-95", "opacity-0");
+          setTimeout(() => {
+            loginModal.classList.add("hidden");
+            loginModal.classList.remove("flex");
+            document.body.style.overflow = "";
+          }, 300);
+        }
+
+        if (loginBtn)
+          loginBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            openModal();
+          });
+        closeModalBtn.addEventListener("click", closeModal);
+        modalOverlay.addEventListener("click", closeModal);
+
+        // Submit Form Login Admin -> Ke Dashboard Admin
+        loginForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const btn = loginForm.querySelector('button[type="submit"]');
+          const originalText = btn.innerHTML;
+          const username = document.getElementById("usernameInput").value;
+
+          btn.innerHTML =
+            '<i class="fa-solid fa-circle-notch fa-spin"></i> Memverifikasi...';
+          btn.disabled = true;
+          btn.classList.add("opacity-80", "cursor-not-allowed");
+
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            btn.classList.remove("opacity-80", "cursor-not-allowed");
+            closeModal();
+
+            // Tampilkan Dashboard Admin
+            document
+              .getElementById("landingView")
+              .classList.replace("block", "hidden");
+            document
+              .getElementById("customerDashboardView")
+              .classList.replace("flex", "hidden"); // Pastikan dash user mati
+            document
+              .getElementById("dashboardView")
+              .classList.replace("hidden", "flex");
+            window.scrollTo(0, 0);
+
+            // Update Header Dashboard Admin
+            document.getElementById("dashAdminUsername").innerText = username;
+
+            showToast(`Login Berhasil! Selamat datang, ${username}.`);
+            loginForm.reset();
+          }, 1500);
+        });
+
+        // Logout Dashboard Admin
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", () => {
+            document
+              .getElementById("dashboardView")
+              .classList.replace("flex", "hidden");
+            document
+              .getElementById("landingView")
+              .classList.replace("hidden", "block");
+
+            // Reset state dashboard menu admin
+            document.querySelectorAll(".dash-nav-item").forEach((n) => {
+              n.classList.remove("bg-brand-primary/20", "text-brand-primary");
+              n.classList.add("text-gray-400");
+            });
+            document
+              .querySelector('[data-target="dash-overview"]')
+              .classList.add("bg-brand-primary/20", "text-brand-primary");
+            document.querySelectorAll(".dash-page").forEach((p) => {
+              p.classList.add("hidden");
+              p.classList.remove("block");
+            });
+            document.getElementById("dash-overview").classList.remove("hidden");
+            document.getElementById("dash-overview").classList.add("block");
+
+            showToast("Anda telah keluar dari sistem Dashboard.", "blue");
+            window.scrollTo(0, 0);
+          });
+        }
+
+        // Dashboard Admin Menu Navigation
+        document.querySelectorAll(".dash-nav-item").forEach((item) => {
+          item.addEventListener("click", (e) => {
+            e.preventDefault();
+            document.querySelectorAll(".dash-nav-item").forEach((n) => {
+              n.classList.remove("bg-brand-primary/20", "text-brand-primary");
+              n.classList.add("text-gray-400");
+            });
+            item.classList.remove("text-gray-400");
+            item.classList.add("bg-brand-primary/20", "text-brand-primary");
+
+            const pageName = item.innerText.replace(/[0-9]/g, "").trim();
+            document.getElementById("dashPageTitle").innerHTML =
+              `${pageName} <span class="capitalize text-brand-primary text-sm font-sans ml-2 px-2 py-1 bg-brand-primary/10 rounded">Admin</span>`;
+
+            const targetId = item.getAttribute("data-target");
+            document.querySelectorAll(".dash-page").forEach((p) => {
+              p.classList.add("hidden");
+              p.classList.remove("block");
+            });
+            document.getElementById(targetId).classList.remove("hidden");
+            document.getElementById(targetId).classList.add("block");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
